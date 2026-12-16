@@ -27,6 +27,18 @@ zshrc = true
 "~/.local/bin/opencode-mise-shell" = { source = "opencode/mise-shell.tera", mode = "template", permissions = "0755" }
 "~/.config/opencode/opencode.json/mise-shell" = { source = "opencode/config.jsonc.tera", merge = true, template = "tera" }
 
+# ODIN
+"~/.config/opencode/agents/Odin.md" = { source = "opencode/odin/agents/Odin.md" }
+"~/.config/opencode/agents/Huginn.md" = { source = "opencode/odin/agents/Huginn.md" }
+"~/.config/opencode/agents/Muninn.md" = { source = "opencode/odin/agents/Muninn.md" }
+"~/.config/opencode/agents/Mimir.md" = { source = "opencode/odin/agents/Mimir.md" }
+"~/.config/opencode/commands/odin.md" = { source = "opencode/odin/commands/odin.md" }
+"~/.config/opencode/commands/odin-deep.md" = { source = "opencode/odin/commands/odin-deep.md" }
+"~/.config/opencode/commands/odin-review.md" = { source = "opencode/odin/commands/odin-review.md" }
+"~/.config/opencode/commands/odin-arch.md" = { source = "opencode/odin/commands/odin-arch.md" }
+"~/.config/opencode/commands/odin-verify.md" = { source = "opencode/odin/commands/odin-verify.md" }
+"~/.config/opencode/skills/odin-evaluation/SKILL.md" = { source = "opencode/odin/skills/odin-evaluation/SKILL.md" }
+
 [bootstrap.macos.dock]
 autohide = true
 show_recents = false
