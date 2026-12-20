@@ -5,9 +5,18 @@
   <string>local.container</string>
   <key>ProgramArguments</key>
   <array>
+    <string>/bin/launchctl</string>
+    <string>asuser</string>
+    <string>@UID@</string>
+    <string>/usr/bin/sudo</string>
+    <string>-n</string>
+    <string>-H</string>
+    <string>-u</string>
+    <string>#@UID@</string>
     <string>/opt/homebrew/bin/container</string>
     <string>system</string>
     <string>start</string>
+    <string>--enable-kernel-install</string>
   </array>
   <key>RunAtLoad</key>
   <true/>

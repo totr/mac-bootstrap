@@ -18,7 +18,6 @@ zshrc = true
 [dotfiles]
 "~/.config/mise/conf.d/tools.toml" = { source = "mise/tools.toml" }
 "~/.zshenv/dev-host" = { line = '''export DEV_HOST="$(export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"; tailscale status --json 2>/dev/null | jq -r '(.Self.DNSName // "") | split(".")[0] // ""')"''' }
-"~/Library/LaunchAgents/local.container.plist" = { source = "container/local.container.plist" }
 "~/.zprofile/mise-path" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
 "~/.zprofile/homebrew-path" = { line = 'export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"' }
 "~/.zprofile/dotnet-tools-path" = { line = 'export PATH="$HOME/.dotnet/tools:$PATH"' }
@@ -61,14 +60,28 @@ depends = ["remove-apps", "setup-container", "setup-tailscale", "setup-opencode"
 run = "mkdir -p /Users/tt/projects"
 
 [tasks.setup-container]
-description = "Initialize Apple Container and start it at login"
+description = "Start Apple Container at system boot"
 run = '''
 set -eu
-/opt/homebrew/bin/container system start --enable-kernel-install
-if ! launchctl print "gui/$(id -u)/local.container" >/dev/null 2>&1; then
-  launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.container.plist"
+plist=/Library/LaunchDaemons/local.container.plist
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+sed "s/@UID@/$(id -u)/g" "{{config_root}}/container/local.container.plist" > "$tmp"
+plutil -lint "$tmp"
+
+if ! cmp -s "$tmp" "$plist"; then
+  sudo install -o root -g wheel -m 0644 "$tmp" "$plist"
+  if sudo launchctl print system/local.container >/dev/null 2>&1; then
+    sudo launchctl bootout system/local.container
+  fi
+fi
+if sudo launchctl print system/local.container >/dev/null 2>&1; then
+  sudo launchctl kickstart system/local.container
+else
+  sudo launchctl bootstrap system "$plist"
 fi
 '''
+raw = true
 
 [tasks.setup-opencode]
 description = "Restart the optional OpenCode boot service after package upgrades"
