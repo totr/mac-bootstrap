@@ -9,7 +9,7 @@
 "brew:anomalyco/tap/opencode-v2" = "latest"
 "brew:tailscale" = "latest"
 "brew-cask:codex" = "latest"
-"brew-cask:claude-code" = "latest"
+"brew-cask:claude-code@latest" = "latest"
 "brew-cask:dotnet-sdk" = "latest"
 
 [bootstrap.mise_shell_activate]
