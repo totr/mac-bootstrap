@@ -1,5 +1,5 @@
 ---
-description: Compare independent Astra and Opus answers.
+description: Check requirements and compare viable options.
 agent: Odin
 model: openai/gpt-6.3-astra#high
 ---

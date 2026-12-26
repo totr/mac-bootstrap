@@ -1,0 +1,18 @@
+{# mise replaces arrays on merge. Keep plugin order and any per-plugin options. #}
+{% set path = env.HOME ~ "/.config/opencode/cli.json" %}
+{% set plugins = [] %}
+{% if path is file %}
+  {% set cli = read_json(path=path) %}
+  {% set plugins = cli.plugins | default(value=[]) %}
+{% endif %}
+{% set odin = "./odin/plugin" %}
+{% set installed = false %}
+{% for plugin in plugins %}
+  {% if plugin == odin or (plugin.package | default(value="")) == odin %}
+    {% set_global installed = true %}
+  {% endif %}
+{% endfor %}
+{% if not installed %}
+  {% set plugins = [...plugins, odin] %}
+{% endif %}
+{ "plugins": {{ plugins | json_encode }} }

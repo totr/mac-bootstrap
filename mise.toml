@@ -25,19 +25,28 @@ zshrc = true
 # Bootstrap applies dotfiles after packages, including OpenCode, are installed.
 "~/.local/bin/opencode-mise-shell" = { source = "opencode/mise-shell.tera", mode = "template", permissions = "0755" }
 "~/.config/opencode/opencode.json/mise-shell" = { source = "opencode/config.jsonc.tera", merge = true, template = "tera" }
-"~/.config/opencode/cli.json/subagent-monitor" = { source = "opencode/cli.json", merge = true }
 
-# ODIN
+# ODIN: keep the plugin and its artwork together.
+"~/.config/opencode/odin" = { source = "opencode/odin", mode = "symlink" }
+"~/.config/opencode/cli.json/odin" = { source = "opencode/cli.json.tera", merge = true, template = "tera" }
 "~/.config/opencode/agents/Odin.md" = { source = "opencode/odin/agents/Odin.md" }
 "~/.config/opencode/agents/Huginn.md" = { source = "opencode/odin/agents/Huginn.md" }
 "~/.config/opencode/agents/Muninn.md" = { source = "opencode/odin/agents/Muninn.md" }
 "~/.config/opencode/agents/Mimir.md" = { source = "opencode/odin/agents/Mimir.md" }
+"~/.config/opencode/agents/OdinDeep.md" = { source = "opencode/odin/agents/OdinDeep.md" }
+"~/.config/opencode/agents/HuginnDeep.md" = { source = "opencode/odin/agents/HuginnDeep.md" }
+"~/.config/opencode/agents/MuninnDeep.md" = { source = "opencode/odin/agents/MuninnDeep.md" }
+"~/.config/opencode/agents/MimirDeep.md" = { source = "opencode/odin/agents/MimirDeep.md" }
+"~/.config/opencode/agents/MimirReview.md" = { source = "opencode/odin/agents/MimirReview.md" }
 "~/.config/opencode/commands/odin.md" = { source = "opencode/odin/commands/odin.md" }
+"~/.config/opencode/commands/odin-fast.md" = { source = "opencode/odin/commands/odin-fast.md" }
 "~/.config/opencode/commands/odin-deep.md" = { source = "opencode/odin/commands/odin-deep.md" }
+"~/.config/opencode/commands/odin-spec.md" = { source = "opencode/odin/commands/odin-spec.md" }
 "~/.config/opencode/commands/odin-review.md" = { source = "opencode/odin/commands/odin-review.md" }
 "~/.config/opencode/commands/odin-arch.md" = { source = "opencode/odin/commands/odin-arch.md" }
 "~/.config/opencode/commands/odin-verify.md" = { source = "opencode/odin/commands/odin-verify.md" }
 "~/.config/opencode/skills/odin-evaluation/SKILL.md" = { source = "opencode/odin/skills/odin-evaluation/SKILL.md" }
+"~/.config/opencode/skills/odin-evidence/SKILL.md" = { source = "opencode/odin/skills/odin-evidence/SKILL.md" }
 
 [bootstrap.macos.dock]
 autohide = true
@@ -82,6 +91,14 @@ else
 fi
 '''
 raw = true
+
+[tasks.setup-odin]
+description = "Install the ODIN agents, commands, skills and Yggdrasil plugin for OpenCode"
+run = '''
+config="$HOME/.config/opencode"
+"{{ mise_bin }}" dotfiles apply "$config/odin" "$config/cli.json" \
+  "$config/agents" "$config/commands" "$config/skills"
+'''
 
 [tasks.setup-opencode]
 description = "Restart the optional OpenCode boot service after package upgrades"
