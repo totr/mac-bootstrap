@@ -1,7 +1,7 @@
 ---
 description: Independent ODIN solver using Opus.
 mode: subagent
-model: claude-agent/claude-opus-5-6#medium
+model: claude-agent/opus#medium
 color: "#FB923C"
 steps: 25
 permissions:

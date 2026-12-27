@@ -1,7 +1,7 @@
 ---
 description: Independently solve and revise a deep ODIN proposal using Opus.
 mode: subagent
-model: claude-agent/claude-opus-5-6#high
+model: claude-agent/opus#high
 color: "#FB923C"
 steps: 40
 permissions:
